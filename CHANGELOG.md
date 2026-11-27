@@ -53,9 +53,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `TileMatrixSet.uri` is omitted when unset instead of serialized as `null`, which the TMS schema rejects. Regression from #26.
 - `VariableMatrixWidth` fields are renamed to `coalesce` and `max_tile_row`, matching the TMS spec, so registry definitions such as `GNOSISGlobalGrid` parse.
 - `Collection.keywords` is now gated behind the standards that define it (new `records` feature flag, `stac`, `edr`), so builds without those standards no longer fail to deserialize collections whose `keywords` use a nonconforming extension shape. By [@georgeboot](https://github.com/georgeboot).
+- `Crs` reads a CRS of any authority, and URIs on a register other than OGC's, such as `https://example.org/def/crs/LOCAL/0/12`, so a collection listing one no longer fails to deserialize as a whole. It writes such a CRS back on the register it was read from. `https://www.opengis.net/def/crs/...` URIs are read too. By [@georgeboot](https://github.com/georgeboot).
 
 ### Changed
 
+- BREAKING: `Authority` has an `Other` variant for every authority but OGC and EPSG, with the register its URIs were read from.
 - BREAKING: `Feature.geometry` is an `Option`.
 - BREAKING: `Service::try_new_from_env` and `Service::try_new` replace `new` and `new_with` and return a `Result`; `AppState::new` takes the `Drivers`, which `Drivers::try_new_from_env` and `Drivers::try_new_db` set up.
 - BREAKING: `Collection` and `StatusInfo` have no `Default`; use `Collection::new(id)` and `StatusInfo::new(job_id)` instead.
