@@ -35,9 +35,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The description fields were missing in the process summary of the OGC API Processes implementation, so they were added.
 - Fixed serialization of `TileMatrixSetId` in OGC API - Tiles.
 - `Collection.keywords` is now gated behind the standards that define it (new `records` feature flag, `stac`, `edr`), so builds without those standards no longer fail to deserialize collections whose `keywords` use a nonconforming extension shape. By [@georgeboot](https://github.com/georgeboot).
+- `Crs` reads a CRS of any authority, and URIs on a register other than OGC's, such as `https://example.org/def/crs/LOCAL/0/12`, so a collection listing one no longer fails to deserialize as a whole. It writes such a CRS back on the register it was read from. `https://www.opengis.net/def/crs/...` URIs are read too. By [@georgeboot](https://github.com/georgeboot).
 
 ### Changed
 
+- BREAKING: `Authority` has an `Other` variant for every authority but OGC and EPSG, with the register its URIs were read from.
 - Drop `osm` example.
 - Bump dependencies.
 - Typed `z` edr query parameter.
